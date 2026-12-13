@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ys4pc0f4lvh5"]
+
+[ext_resource type="Script" uid="uid://c0x4msdkf2v5h" path="res://Scripts/coin.gd" id="1_jgi06"]
+[ext_resource type="Texture2D" uid="uid://pku4qq0qxcy0" path="res://Assets/COIN SPINNING.png" id="2_jgi06"]
+
+[sub_resource type="Animation" id="Animation_jgi06"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_g537i"]
+resource_name = "spinning"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h2p6v"]
+_data = {
+&"RESET": SubResource("Animation_jgi06"),
+&"spinning": SubResource("Animation_g537i")
+}
+
+[node name="Coin" type="Node2D" unique_id=620618090]
+script = ExtResource("1_jgi06")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1062632201]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_jgi06")
+hframes = 5
+region_rect = Rect2(262, 20, 36, 28)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1850608648]
+libraries/ = SubResource("AnimationLibrary_h2p6v")
+autoplay = &"spinning"

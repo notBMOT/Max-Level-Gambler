@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dnmn5wuk035oh"]
+
+[ext_resource type="Texture2D" uid="uid://cpc4d0rculmix" path="res://Assets/Rooms/FLOOR1.png" id="1_lsht4"]
+[ext_resource type="Script" uid="uid://ehxipbxix0p1" path="res://Scripts/room.gd" id="2_lsht4"]
+[ext_resource type="Texture2D" uid="uid://llordms4feoi" path="res://Assets/Rooms/FLOOR2.png" id="3_gkney"]
+[ext_resource type="Texture2D" uid="uid://d1hukfyn45w4o" path="res://Assets/Rooms/FLOOR3.png" id="4_nfrpb"]
+[ext_resource type="Texture2D" uid="uid://c33ehhhkptalb" path="res://Assets/Rooms/FLOOR4.png" id="5_4gp0m"]
+[ext_resource type="AudioStream" uid="uid://cjficyi1jav8j" path="res://Sounds/next level!.mp3" id="6_nfrpb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lsht4"]
+size = Vector2(295, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5gyw"]
+size = Vector2(295, 53.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fr46g"]
+size = Vector2(63, 244)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5a7ea"]
+size = Vector2(70, 244)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5a7ea"]
+vertices = PackedVector2Array(229, 213, 70, 213, 70, 87, 229, 87)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(60, 223, 60, 77, 239, 77, 239, 223)])
+
+[node name="Room" type="Sprite2D" unique_id=281577925]
+texture = ExtResource("1_lsht4")
+region_rect = Rect2(12.522354, 9.192127, 201.9398, 169.34523)
+script = ExtResource("2_lsht4")
+room_style = Array[CompressedTexture2D]([ExtResource("1_lsht4"), ExtResource("3_gkney"), ExtResource("4_nfrpb"), ExtResource("5_4gp0m")])
+
+[node name="RoomBorderArea" type="StaticBody2D" parent="." unique_id=1652452255]
+position = Vector2(-149, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBorderArea" unique_id=557004722]
+position = Vector2(152.5, 55)
+shape = SubResource("RectangleShape2D_lsht4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RoomBorderArea" unique_id=811041635]
+position = Vector2(152.5, 242.25)
+shape = SubResource("RectangleShape2D_f5gyw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="RoomBorderArea" unique_id=978446087]
+position = Vector2(36.5, 147)
+shape = SubResource("RectangleShape2D_fr46g")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="RoomBorderArea" unique_id=1442625320]
+position = Vector2(265, 147)
+shape = SubResource("RectangleShape2D_5a7ea")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1239379565]
+visible = false
+position = Vector2(-149, -150)
+navigation_polygon = SubResource("NavigationPolygon_5a7ea")
+
+[node name="Points" type="Node2D" parent="." unique_id=1345742913]
+
+[node name="PlayerLandPos" type="Marker2D" parent="Points" unique_id=1037807824]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1576065357]
+stream = ExtResource("6_nfrpb")

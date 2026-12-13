@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqcfv6t4no1v3"
+path="res://.godot/imported/Skeleton Spawn.mp3-b5b79a291c1b31943b5cc64ff1744274.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Skeleton Spawn.mp3"
+dest_files=["res://.godot/imported/Skeleton Spawn.mp3-b5b79a291c1b31943b5cc64ff1744274.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

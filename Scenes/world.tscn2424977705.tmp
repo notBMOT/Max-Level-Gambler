@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dsp8e4pcedf3y"]
+
+[ext_resource type="PackedScene" uid="uid://d3hgf3y77kpar" path="res://Scenes/player.tscn" id="1_a02cp"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_f5gyw"]
+vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 648, 1152, 648, 1152, 0)])
+
+[node name="World" type="Node2D" unique_id=310895837]
+
+[node name="TestMap" type="ColorRect" parent="." unique_id=740249243]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="TestMap" unique_id=964089601]
+navigation_polygon = SubResource("NavigationPolygon_f5gyw")
+
+[node name="Player" parent="." unique_id=209714665 instance=ExtResource("1_a02cp")]
+position = Vector2(113, 337)

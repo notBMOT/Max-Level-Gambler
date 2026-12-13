@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bi8t1jmpol0ja"]
+
+[ext_resource type="Script" uid="uid://crdp00ah3jaby" path="res://Scripts/gameover.gd" id="1_2oltb"]
+[ext_resource type="Texture2D" uid="uid://7osu1hjdon75" path="res://Ui/GAME OVER SCREEN BG.png" id="1_fg4p2"]
+[ext_resource type="FontFile" uid="uid://bocshyobw3gjy" path="res://Daydream.ttf" id="2_qpupn"]
+[ext_resource type="AudioStream" uid="uid://d27koeydiav32" path="res://Music/Gambers Jam Death.mp3" id="4_vnjje"]
+
+[node name="Gameover" type="Node2D" unique_id=839744063]
+script = ExtResource("1_2oltb")
+
+[node name="GameOverScreenBg" type="Sprite2D" parent="." unique_id=1525446432]
+position = Vector2(400, 324.5)
+scale = Vector2(1.6666666, 2.3962963)
+texture = ExtResource("1_fg4p2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1313125057]
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 776.0
+offset_bottom = 624.0
+color = Color(0.023529412, 0.023529412, 0.03137255, 1)
+
+[node name="GoldText" type="RichTextLabel" parent="ColorRect" unique_id=1448569141]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_top = 64.0
+offset_right = 384.0
+offset_bottom = 248.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_qpupn")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "[wave amp=-25.0 freq=5 connected=1] game  ovaarr...[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Refresh" type="RichTextLabel" parent="ColorRect" unique_id=738575428]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_top = 224.0
+offset_right = 384.0
+offset_bottom = 360.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_qpupn")
+theme_override_font_sizes/normal_font_size = 29
+bbcode_enabled = true
+text = "[wave amp=-25.0 freq=5 connected=1] f5 to restart[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=591350310]
+wait_time = 2.0
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=455296924]
+stream = ExtResource("4_vnjje")
+autoplay = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

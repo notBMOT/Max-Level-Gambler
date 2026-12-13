@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://nhu0cx860ti"]
+
+[ext_resource type="Texture2D" uid="uid://k0d5r1esybxl" path="res://Ui/FINAL GAME SCREEN.png" id="1_f2mtv"]
+[ext_resource type="AudioStream" uid="uid://d27koeydiav32" path="res://Music/Gambers Jam Death.mp3" id="2_1gwaw"]
+
+[node name="EndScreen" type="Node2D" unique_id=1813269529]
+
+[node name="FinalGameScreen" type="Sprite2D" parent="." unique_id=426266844]
+position = Vector2(400, 324.5)
+scale = Vector2(1.6666666, 2.3962965)
+texture = ExtResource("1_f2mtv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1697784582]
+stream = ExtResource("2_1gwaw")
+autoplay = true
